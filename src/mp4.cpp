@@ -2117,7 +2117,8 @@ bool Mp4::tryChunkPrediction(off_t& offset) {
 		}
 		else if (chkUnknownSequenceEnded(offset)) {
 			logg(V, "found healthy chunk again: ", chunk, "\n");
-			correctChunkIdx(chunk.track_idx_);
+			if (first_chunk_found_)
+				correctChunkIdx(chunk.track_idx_);
 		}
 
 		onNewChunkStarted(chunk.track_idx_);
@@ -2170,7 +2171,8 @@ void Mp4::addMatch(off_t& offset, FrameInfo& match) {
 
 	if (chkUnknownSequenceEnded(offset)) {
 		logg(V, "found healthy packet again: ", match, "\n");
-		correctChunkIdx(match.track_idx_);
+		if (first_chunk_found_)
+			correctChunkIdx(match.track_idx_);
 	}
 
 	if (!first_chunk_found_) onFirstChunkFound(match.track_idx_);
