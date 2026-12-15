@@ -381,7 +381,8 @@ private:
 	void onNewChunkStarted(int new_track_idx) {
 		if (ignored_chunk_order_) {
 			dbgg("Ignored chunk order previously, calling correctChunkIdx", new_track_idx, getCodecName(new_track_idx));
-			correctChunkIdx(new_track_idx);
+			if (first_chunk_found_)
+				correctChunkIdx(new_track_idx);
 			ignored_chunk_order_ = false;
 		}
 
